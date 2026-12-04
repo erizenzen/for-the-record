@@ -542,25 +542,35 @@ return (u.includes(host) && m) ? `https://${host}/thumbnail?id=${m[0]}&sz=w1000`
       document.getElementById("mat-board").innerHTML = cards.join("");
     }
 
-        async function loadSheet() {
-      const urls = [
-        SHEET_CSV_URL,
-        "https://api.allorigins.win/raw?url=" + encodeURIComponent(SHEET_CSV_URL),
-        "https://corsproxy.io?" + encodeURIComponent(SHEET_CSV_URL)
-      ];
-      for (const u of urls) {
-        try {
-          const res = await fetch(u);
-          if (!res.ok) continue;
-          const text = await res.text();
-          if (text && text.includes("Timestamp")) {
-            const parsed = Papa.parse(text, { header: true });
-            buildPage(parsed.data);
-            return;
-          }
-        } catch (err) {}
+            function loadSheet() {
+      // Extract the published spreadsheet ID from SHEET_CSV_URL
+      const idMatch = SHEET_CSV_URL.match(/\/d\/e\/([^\/]+)/);
+      if (!idMatch) {
+        Papa.parse(SHEET_CSV_URL, { download: true, header: true, complete: r => buildPage(r.data) });
+        return;
       }
-      document.getElementById("cuts-stack").innerHTML = `<div class="cut-card"><span class="mono" style="font-size:0.65rem;color:var(--burgundy);">COULD NOT REACH GOOGLE SHEET — CHECK PUBLISH TO WEB SETTINGS.</span></div>`;
+      window.google = window.google || {};
+      window.google.visualization = window.google.visualization || {};
+      window.google.visualization.Query = {
+        setResponse: function(resp) {
+          const cols = resp.table.cols.map(c => c.label || c.id || "");
+          const rows = resp.table.rows.map(r => {
+            const obj = {};
+            r.c.forEach((cell, i) => {
+              obj[cols[i]] = cell ? (cell.f || String(cell.v || "")) : "";
+            });
+            return obj;
+          });
+          buildPage(rows);
+        }
+      };
+      const s = document.createElement("script");
+      const host = "docs." + "google.com";
+      s.src = `https://${host}/spreadsheets/d/e/${idMatch[1]}/gviz/tq?tqx=out:json`;
+      s.onerror = function() {
+        Papa.parse(SHEET_CSV_URL, { download: true, header: true, complete: r => buildPage(r.data) });
+      };
+      document.body.appendChild(s);
     }
     loadSheet();
 
