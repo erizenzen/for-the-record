@@ -386,8 +386,8 @@
       return raw.split(",").map(s => s.trim()).filter(Boolean).map(u => {
         const m = u.match(/[-\w]{25,}/);
         const host = "drive." + "google.com";
-return (u.includes(host) && m) ? `https://${host}/thumbnail?id=${m[0]}&sz=w1000` : u;
-
+        return (u.includes(host) && m) ? `https://${host}/thumbnail?id=${m[0]}&sz=w1000` : u;
+      });
     }
 
         function spotifyBox(url) {
