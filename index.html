@@ -542,13 +542,9 @@ return (u.includes(host) && m) ? `https://${host}/thumbnail?id=${m[0]}&sz=w1000`
       document.getElementById("mat-board").innerHTML = cards.join("");
     }
 
-            function loadSheet() {
-      // Extract the published spreadsheet ID from SHEET_CSV_URL
-      const idMatch = SHEET_CSV_URL.match(/\/d\/e\/([^\/]+)/);
-      if (!idMatch) {
-        Papa.parse(SHEET_CSV_URL, { download: true, header: true, complete: r => buildPage(r.data) });
-        return;
-      }
+                    function loadSheet() {
+      const REAL_SHEET_ID = "1RrWTiRi5i1FDu_oWOglGfX85CCFchpk2VhMBYOU_ChA";
+
       window.google = window.google || {};
       window.google.visualization = window.google.visualization || {};
       window.google.visualization.Query = {
@@ -566,10 +562,7 @@ return (u.includes(host) && m) ? `https://${host}/thumbnail?id=${m[0]}&sz=w1000`
       };
       const s = document.createElement("script");
       const host = "docs." + "google.com";
-      s.src = `https://${host}/spreadsheets/d/e/${idMatch[1]}/gviz/tq?tqx=out:json`;
-      s.onerror = function() {
-        Papa.parse(SHEET_CSV_URL, { download: true, header: true, complete: r => buildPage(r.data) });
-      };
+      s.src = `https://${host}/spreadsheets/d/${REAL_SHEET_ID}/gviz/tq?gid=71831039&tqx=out:json`;
       document.body.appendChild(s);
     }
     loadSheet();
