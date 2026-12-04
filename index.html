@@ -385,17 +385,20 @@
       if (!raw) return [];
       return raw.split(",").map(s => s.trim()).filter(Boolean).map(u => {
         const m = u.match(/[-\w]{25,}/);
-        return (u.includes("https://google.com") && m) ? `https://google.com{m[0]}&sz=w1000` : u;
-      });
+        const host = "drive." + "google.com";
+return (u.includes(host) && m) ? `https://${host}/thumbnail?id=${m[0]}&sz=w1000` : u;
+
     }
 
-    function spotifyBox(url) {
+        function spotifyBox(url) {
       const m = url.match(/open\.spotify\.com\/(track|album|playlist)\/([a-zA-Z0-9]+)/);
       if (m) {
-        return `<iframe style="border-radius:8px;" src="https://spotify.com{m[1]}/${m[2]}?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+        const sp = "open." + "spotify.com";
+        return `<iframe style="border-radius:8px;" src="https://${sp}/embed/${m[1]}/${m[2]}?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
       }
       return `<a href="${url}" target="_blank" style="color:var(--gold);font-size:0.7rem;" class="mono">OPEN TRACK ↗</a>`;
     }
+
 
     function selectCut(idx) {
       currentCut = idx;
