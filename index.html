@@ -63,75 +63,100 @@
     /* COVER: Burgundy Vinyl Parcel */
     .cover-stage { position: relative; max-width: 720px; margin: 1rem auto 2rem; display: flex; justify-content: center; align-items: center; }
     .vinyl-peek {
-      width: 340px; height: 340px; border-radius: 50%;
-      background: repeating-radial-gradient(circle, #121212 0, #121212 3px, #232323 4px, #121212 5px);
-      position: absolute; right: 25px; z-index: 1;
-      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
-      display: flex; align-items: center; justify-content: center;
-      transition: transform 0.6s ease;
-    }
-    .cover-stage:hover .vinyl-peek { transform: translateX(28px) rotate(15deg); }
-    .vinyl-peek-label { width: 105px; height: 105px; border-radius: 50%; background: var(--burgundy); border: 2px solid var(--gold); }
+       /* COVER: Burgundy Vinyl Parcel */
+ .cover-stage { position: relative; max-width: 760px; margin: 1.5rem auto 3rem; display: flex; justify-content: center; align-items: center; min-height: 410px; }
+ .vinyl-peek {
+   width: 350px; height: 350px; border-radius: 50%;
+   background: repeating-radial-gradient(circle, #111 0, #111 3px, #222 4px, #111 5px);
+   position: absolute; right: 75px; z-index: 1;
+   box-shadow: 0 18px 40px rgba(0,0,0,0.32);
+   display: flex; align-items: center; justify-content: center;
+   transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+ }
+ .cover-stage.unwrapped .vinyl-peek { transform: translateX(78px) rotate(22deg); }
+ .vinyl-peek-label {
+   width: 112px; height: 112px; border-radius: 50%; background: var(--burgundy);
+   border: 2px solid var(--gold); color: #f6efe0;
+   display: flex; flex-direction: column; align-items: center; justify-content: center;
+   text-align: center; font-size: 0.45rem; line-height: 1.35; padding: 0.5rem;
+ }
 
-    .jacket {
-      width: 390px; height: 390px; background: var(--burgundy); color: var(--bg-paper);
-      position: relative; z-index: 2; padding: 1.75rem;
-      box-shadow: 0 20px 45px rgba(25, 10, 12, 0.35);
-      display: flex; flex-direction: column; justify-content: space-between;
-    }
-    /* Stitched Ribbon Cross */
-    .jacket::before {
-      content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 14px; transform: translateX(-50%);
-      border-left: 1px dashed rgba(246,242,233,0.45); border-right: 1px dashed rgba(246,242,233,0.45);
-      background: rgba(255,255,255,0.03);
-    }
-    .jacket::after {
-      content: ""; position: absolute; left: 0; right: 0; top: 52%; height: 14px; transform: translateY(-50%);
-      border-top: 1px dashed rgba(246,242,233,0.45); border-bottom: 1px dashed rgba(246,242,233,0.45);
-      background: rgba(255,255,255,0.03);
-    }
-    .jacket-center { text-align: center; z-index: 3; margin: auto 0; }
-    .jacket-name { font-size: 3.6rem; font-weight: 400; line-height: 1; color: #f7f1e3; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
-    .jacket-sub { font-style: italic; font-size: 1.15rem; color: #e2d5c1; margin-top: 0.35rem; }
-    .jacket-stamp { align-self: center; border: 1px solid rgba(246,242,233,0.4); padding: 0.25rem 0.7rem; font-size: 0.58rem; z-index: 3; background: var(--burgundy); }
+ .jacket {
+   width: 390px; height: 390px; background: var(--burgundy); color: var(--bg-paper);
+   position: relative; z-index: 2; padding: 1.75rem 2rem;
+   box-shadow: 0 22px 48px rgba(25, 10, 12, 0.36);
+   display: flex; flex-direction: column; justify-content: space-between;
+   transform: translateX(-35px);
+   transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+ }
+ .cover-stage.unwrapped .jacket { transform: translateX(-55px); }
+ .jacket-top-row { display: flex; justify-content: space-between; align-items: flex-start; z-index: 3; }
+ .side-pill { border: 1px solid rgba(246,242,233,0.45); padding: 0.2rem 0.65rem; font-size: 0.55rem; }
 
-    /* Hanging Gift Tag */
-    .gift-tag {
-      position: absolute; top: 22px; right: 115px; z-index: 4;
-      width: 195px; background: var(--bg-paper); color: var(--ink);
-      padding: 1rem; border: 1px solid var(--line);
-      box-shadow: 4px 10px 20px rgba(0,0,0,0.18);
-      transform: rotate(4deg);
-    }
-    .gift-tag h4 { font-style: italic; font-size: 1.25rem; margin: 0.4rem 0; }
-    .gift-tag p { font-style: italic; font-size: 0.85rem; color: var(--muted); line-height: 1.35; }
+ /* Ribbon Cross & Bow Overlay */
+ .ribbon-wrap {
+   position: absolute; inset: 0; z-index: 4; cursor: pointer;
+   transition: opacity 0.6s ease, transform 0.6s ease;
+ }
+ .cover-stage.unwrapped .ribbon-wrap { opacity: 0; pointer-events: none; transform: scale(1.04); }
+ .ribbon-v {
+   position: absolute; top: 0; bottom: 0; left: 48%; width: 15px; transform: translateX(-50%);
+   border-left: 1px dashed rgba(246,242,233,0.6); border-right: 1px dashed rgba(246,242,233,0.6);
+   background: rgba(255,255,255,0.06);
+ }
+ .ribbon-h {
+   position: absolute; left: 0; right: 0; top: 53%; height: 15px; transform: translateY(-50%);
+   border-top: 1px dashed rgba(246,242,233,0.6); border-bottom: 1px dashed rgba(246,242,233,0.6);
+   background: rgba(255,255,255,0.06);
+ }
+ .jacket-center { text-align: center; z-index: 3; margin: auto 0; }
+ .jacket-name { font-size: 3.8rem; font-weight: 400; line-height: 1; color: #f7f1e3; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+ .jacket-sub { font-style: italic; font-size: 1.2rem; color: #e2d5c1; margin-top: 0.4rem; }
+ .jacket-stamp { align-self: center; border: 1px solid rgba(246,242,233,0.45); padding: 0.25rem 0.75rem; font-size: 0.58rem; z-index: 3; background: var(--burgundy); }
 
-    /* Bottom Left Edition Card */
-    .edition-card {
-      position: absolute; bottom: -28px; left: 75px; z-index: 4;
-      background: var(--bg-paper); border: 1px solid var(--line);
-      padding: 1rem 1.35rem; box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-      min-width: 245px;
-    }
-    .open-archive-btn {
-      position: absolute; bottom: -18px; right: 115px; z-index: 4;
-      background: var(--bg-paper); border: 1px solid var(--ink); color: var(--ink);
-      padding: 0.7rem 1.3rem; font-size: 0.65rem; text-decoration: none;
-      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-    }
-    .open-archive-btn:hover { background: var(--burgundy); color: var(--bg-paper); }
+ /* Double-Layered Hanging Gift Tag */
+ .gift-tag-wrap {
+   position: absolute; top: 24px; right: 155px; z-index: 5; cursor: pointer;
+   transition: opacity 0.55s ease, transform 0.65s ease;
+ }
+ .cover-stage.unwrapped .gift-tag-wrap { opacity: 0; pointer-events: none; transform: translate(25px, -20px) rotate(12deg); }
+ .gift-tag-back {
+   position: absolute; top: -12px; left: -42px; width: 145px; background: #ede6d6;
+   border: 1px solid var(--line); padding: 0.55rem 0.7rem; font-size: 0.52rem; color: var(--muted);
+   transform: rotate(-14deg); box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+ }
+ .gift-tag {
+   position: relative; width: 195px; background: var(--bg-paper); color: var(--ink);
+   padding: 1rem; border: 1px solid var(--line);
+   box-shadow: 4px 12px 24px rgba(0,0,0,0.2); transform: rotate(4deg);
+ }
+ .gift-tag h4 { font-style: italic; font-size: 1.3rem; margin: 0.45rem 0 0.25rem; }
+ .gift-tag p { font-style: italic; font-size: 0.85rem; color: var(--muted); line-height: 1.35; }
 
-    @media (max-width: 760px) {
-      .vinyl-peek { display: none; }
-      .gift-tag, .edition-card, .open-archive-btn { position: static; transform: none; margin: 0.75rem auto; display: block; }
-      .cover-stage { flex-direction: column; }
-      .jacket { width: 100%; max-width: 360px; height: 350px; }
-    }
+ /* Bottom Left Edition Card & Unwrap Controls */
+ .edition-card {
+   position: absolute; bottom: -26px; left: 95px; z-index: 5;
+   background: var(--bg-paper); border: 1px solid var(--line);
+   padding: 1rem 1.35rem; box-shadow: 0 8px 22px rgba(0,0,0,0.1);
+   min-width: 265px;
+ }
+ .cover-actions {
+   position: absolute; bottom: -18px; right: 135px; z-index: 5;
+   display: flex; align-items: center; gap: 0.5rem;
+ }
+ .open-archive-btn {
+   background: var(--bg-paper); border: 1px solid var(--ink); color: var(--ink);
+   padding: 0.7rem 1.25rem; font-size: 0.62rem; text-decoration: none; cursor: pointer;
+   box-shadow: 0 6px 15px rgba(0,0,0,0.1); transition: all 0.2s;
+ }
+ .open-archive-btn:hover { background: var(--burgundy); color: var(--bg-paper); border-color: var(--burgundy); }
+ .rewrap-btn {
+   display: none; width: 32px; height: 32px; border-radius: 50%;
+   background: var(--bg-paper); border: 1px solid var(--line); color: var(--ink);
+   cursor: pointer; font-size: 0.85rem; align-items: center; justify-content: center;
+ }
+ .cover-stage.unwrapped .rewrap-btn { display: inline-flex; }
 
-    /* Section Headers */
-    .badge-burgundy { display: inline-block; background: var(--burgundy); color: var(--bg-paper); padding: 0.2rem 0.6rem; font-size: 0.6rem; margin-bottom: 0.6rem; }
-    .sec-h1 { font-size: clamp(2.2rem, 4.5vw, 3.2rem); font-weight: 400; letter-spacing: 0.02em; }
-    .sec-lead { font-size: 0.7rem; color: var(--muted); margin-top: 0.3rem; margin-bottom: 2.2rem; }
 
     /* SIDE A: Audiophile Deck + Cut Cards */
     .side-a-grid { display: grid; grid-template-columns: 340px 1fr; gap: 2.5rem; align-items: start; }
@@ -252,39 +277,68 @@
       <span>ARCHIVAL OBJECT REF: MR-FOLIO</span>
       <span>PARCEL SEALED • PULL THREAD TO UNTIE • EDITION 01 OF 01 • HEIRLOOM PRESS</span>
     </div>
-    <div class="cover-stage">
-      <div class="vinyl-peek"><div class="vinyl-peek-label"></div></div>
+  <div class="cover-stage" id="cover-stage">
+   <div class="vinyl-peek">
+     <div class="vinyl-peek-label">
+       <span class="mono" style="font-size:0.42rem;color:var(--gold);">MR-000 • STEREO</span>
+       <span style="font-style:italic;font-size:0.85rem;margin:2px 0;">For The Record</span>
+       <span class="mono" style="font-size:0.4rem;opacity:0.8;">SIDE A • 33⅓</span>
+     </div>
+   </div>
 
-      <div class="jacket">
-        <svg viewBox="0 0 120 70" style="width:105px;position:absolute;top:52%;left:50%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,0.35));">
-          <path d="M60 35 C35 10, 12 22, 22 40 C30 52, 50 42, 60 35 Z" fill="none" stroke="#e8dcc8" stroke-width="2" stroke-dasharray="3 2"/>
-          <path d="M60 35 C85 10, 108 22, 98 40 C90 52, 70 42, 60 35 Z" fill="none" stroke="#e8dcc8" stroke-width="2" stroke-dasharray="3 2"/>
-          <path d="M60 35 L42 62 M60 35 L78 62" stroke="#e8dcc8" stroke-width="2" stroke-dasharray="3 2"/>
-          <circle cx="60" cy="35" r="5" fill="#4a191e" stroke="#e8dcc8" stroke-width="2"/>
-        </svg>
-        <div class="mono" style="font-size:0.58rem;opacity:0.75;z-index:3;">MR-000 • PRIVATE PRESSING<br>FOR THE RECORD,</div>
-        <div class="jacket-center">
-          <h1 class="jacket-name">Maryam</h1>
-          <p class="jacket-sub">a little something for you</p>
-        </div>
-        <div class="jacket-stamp mono" style="align-self:flex-end;">PRIVATE EDITION</div>
-      </div>
-      <div class="gift-tag">
-        <div class="mono" style="font-size:0.5rem;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:0.35rem;">
-          FOR MARYAM • WITH ALL OUR HEARTS • EDITION 01
-        </div>
-        <h4>To Maryam —</h4>
-        <p>"Pressed with memories, wrapped with love. Every song here belongs to you."</p>
-      </div>
+   <div class="jacket">
+     <div class="ribbon-wrap" onclick="toggleUnwrap(true)" title="Click to untie ribbon">
+       <div class="ribbon-v"></div>
+       <div class="ribbon-h"></div>
+       <svg viewBox="0 0 180 110" style="width:165px;position:absolute;top:53%;left:48%;transform:translate(-50%,-48%);pointer-events:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.4));">
+         <path d="M90 52 C52 14, 14 28, 30 56 C42 74, 74 60, 90 52 Z" fill="rgba(246,242,233,0.12)" stroke="#f2e8d5" stroke-width="1.6" stroke-dasharray="3 2"/>
+         <path d="M90 52 C128 14, 166 28, 150 56 C138 74, 106 60, 90 52 Z" fill="rgba(246,242,233,0.12)" stroke="#f2e8d5" stroke-width="1.6" stroke-dasharray="3 2"/>
+         <path d="M90 52 C74 74, 62 92, 54 104" fill="none" stroke="#f2e8d5" stroke-width="1.6" stroke-dasharray="3 2"/>
+         <path d="M90 52 C106 74, 118 92, 126 104" fill="none" stroke="#f2e8d5" stroke-width="1.6" stroke-dasharray="3 2"/>
+         <rect x="83" y="45" width="14" height="14" rx="3" fill="#4a191e" stroke="#f2e8d5" stroke-width="1.6"/>
+       </svg>
+     </div>
 
-      <div class="edition-card">
-        <div class="mono" style="font-size:0.58rem;color:var(--burgundy);font-weight:700;">PRIVATE EDITION <span style="color:var(--muted);font-weight:400;">VOL. 1 • SEALED</span></div>
-        <p style="font-style:italic;font-size:1.1rem;margin:0.25rem 0;">the people who know her</p>
-        <div class="mono" style="font-size:0.55rem;color:var(--muted);" id="cover-counts">LOADING ARCHIVE...</div>
-      </div>
+     <div class="jacket-top-row">
+       <div class="mono" style="font-size:0.56rem;opacity:0.8;line-height:1.4;">MR-000 • PRIVATE PRESSING<br>FOR THE RECORD,</div>
+       <div class="side-pill mono">SIDE A / B</div>
+     </div>
 
-      <a href="#side-a" class="open-archive-btn mono">• OPEN ARCHIVE</a>
-    </div>
+     <div class="jacket-center">
+       <h1 class="jacket-name">Maryam</h1>
+       <p class="jacket-sub">a little something for you</p>
+     </div>
+
+     <div class="jacket-stamp mono">PRIVATE EDITION</div>
+   </div>
+
+   <div class="gift-tag-wrap" onclick="toggleUnwrap(true)">
+     <div class="gift-tag-back mono">- PULL • SEAL</div>
+     <div class="gift-tag">
+       <div class="mono" style="font-size:0.48rem;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:0.35rem;">
+         FOR MARYAM • WITH ALL OUR HEARTS • EDITION 01
+       </div>
+       <h4>To Maryam —</h4>
+       <p>"Pressed with memories, wrapped with love. Every song here belongs to you."</p>
+       <div class="mono" style="font-size:0.46rem;color:var(--burgundy);margin-top:0.65rem;display:flex;justify-content:space-between;">
+         <span>UNTIE →</span>
+         <span style="color:var(--muted);">[PULL GENTLY]</span>
+       </div>
+     </div>
+   </div>
+
+   <div class="edition-card">
+     <div id="edition-badge" class="mono" style="font-size:0.58rem;color:var(--burgundy);font-weight:700;">PRIVATE EDITION <span style="color:var(--muted);font-weight:400;">VOL. 1 • SEALED</span></div>
+     <p id="edition-line" style="font-style:italic;font-size:1.1rem;margin:0.25rem 0;">the people who know her</p>
+     <div class="mono" style="font-size:0.54rem;color:var(--muted);" id="cover-counts">LOADING ARCHIVE...</div>
+   </div>
+
+   <div class="cover-actions">
+     <button id="unwrap-btn" class="open-archive-btn mono" onclick="handleCoverAction()">• OPEN ARCHIVE</button>
+     <button class="rewrap-btn" onclick="toggleUnwrap(false)" title="Re-tie ribbon">↻</button>
+   </div>
+ </div>
+
   </section>
 
   <section id="side-a">
@@ -444,6 +498,42 @@
     }
 
     function closeDossier() { document.getElementById("modal-bg").classList.remove("open"); }
+    let isUnwrapped = false;
+    let totalTracksCount = 0;
+    let totalPhotosCount = 0;
+
+    function toggleUnwrap(open) {
+      isUnwrapped = open;
+      const stage = document.getElementById("cover-stage");
+      const ledger = document.querySelector(".sub-ledger");
+      const badge = document.getElementById("edition-badge");
+      const line = document.getElementById("edition-line");
+      const counts = document.getElementById("cover-counts");
+      const btn = document.getElementById("unwrap-btn");
+
+      stage.classList.toggle("unwrapped", open);
+      if (ledger) ledger.style.opacity = open ? "0" : "1";
+
+      if (open) {
+        badge.innerHTML = `ARCHIVED &amp; UNSEALED <span style="color:var(--muted);font-weight:400;">• READY TO SPIN • 33⅓</span>`;
+        line.textContent = "the music belongs to you";
+        counts.textContent = "• 180G AUDIOPHILE PRESS • UNWRAPPED";
+        btn.textContent = "▸ RECORD UNWRAPPED • EXPLORE SIDE A ↓";
+      } else {
+        badge.innerHTML = `PRIVATE EDITION <span style="color:var(--muted);font-weight:400;">VOL. 1 • SEALED</span>`;
+        line.textContent = "the people who know her";
+        counts.textContent = `• ${totalTracksCount} TRACKS • ${totalPhotosCount} PHOTOGRAPHS`;
+        btn.textContent = "• OPEN ARCHIVE";
+      }
+    }
+
+    function handleCoverAction() {
+      if (!isUnwrapped) {
+        toggleUnwrap(true);
+      } else {
+        document.getElementById("side-a").scrollIntoView({ behavior: "smooth" });
+      }
+    }
 
     function buildPage(rows) {
       entries = rows.filter(r => Object.values(r).some(v => v && v.trim())).map(r => ({
@@ -499,38 +589,33 @@
         </div>
       `).join("");
 
-      const cards = [];
+            totalTracksCount = entries.length;
+      totalPhotosCount = totalPhotos;
+
+      const allBits = [];
       entries.forEach(e => {
-        e.photos.forEach((p, idx) => {
-          cards.push(`
+        if (e.photos.length) {
+          const p = e.photos[Math.floor(Math.random() * e.photos.length)];
+          allBits.push(`
             <div class="index-card">
               <span class="card-kicker mono">PHOTOGRAPH</span>
               <img src="${p}" alt="Memory">
-              ${idx === 0 && e.photoStory ? `<p class="index-quote">${e.photoStory}</p>` : ""}
-              <div class="index-author mono">${e.name}</div>
-            </div>
-          `);
-        });
-        if (e.story) {
-          cards.push(`
-            <div class="index-card">
-              <span class="card-kicker mono">MEMORY</span>
-              <p class="index-quote">${e.story}</p>
+              ${e.photoStory ? `<p class="index-quote">${e.photoStory.slice(0, 120)}${e.photoStory.length > 120 ? "..." : ""}</p>` : ""}
               <div class="index-author mono">${e.name}</div>
             </div>
           `);
         }
-        if (e.message) {
-          cards.push(`
+        if (e.makesSmile) {
+          allBits.push(`
             <div class="index-card">
-              <span class="card-kicker mono">BIRTHDAY MESSAGE</span>
-              <p class="index-quote" style="font-style:italic;">${e.message}</p>
+              <span class="card-kicker mono">ALWAYS MAKES ME SMILE</span>
+              <p class="index-quote">"${e.makesSmile}"</p>
               <div class="index-author mono">${e.name}</div>
             </div>
           `);
         }
         if (e.mostLikely) {
-          cards.push(`
+          allBits.push(`
             <div class="index-card">
               <span class="card-kicker mono">MOST LIKELY TO</span>
               <p class="index-quote">${e.mostLikely}</p>
@@ -538,8 +623,51 @@
             </div>
           `);
         }
+        if (e.archetype) {
+          allBits.push(`
+            <div class="index-card">
+              <span class="card-kicker mono">CHARACTER / ANIMAL / SNACK</span>
+              <p class="index-quote">${e.archetype}</p>
+              <div class="index-author mono">${e.name}</div>
+            </div>
+          `);
+        }
+        if (e.bucketList) {
+          allBits.push(`
+            <div class="index-card">
+              <span class="card-kicker mono">THIS YEAR TOGETHER</span>
+              <p class="index-quote">${e.bucketList}</p>
+              <div class="index-author mono">${e.name}</div>
+            </div>
+          `);
+        }
+        if (e.story) {
+          const snippet = e.story.length > 160 ? e.story.slice(0, 160).trim() + "..." : e.story;
+          allBits.push(`
+            <div class="index-card">
+              <span class="card-kicker mono">MEMORY</span>
+              <p class="index-quote">${snippet}</p>
+              <div class="index-author mono">${e.name}</div>
+            </div>
+          `);
+        }
       });
-      document.getElementById("mat-board").innerHTML = cards.join("");
+
+      function renderScrapbookSample() {
+        const board = document.getElementById("mat-board");
+        board.style.transition = "opacity 0.5s ease";
+        board.style.opacity = "0";
+        setTimeout(() => {
+          const shuffled = [...allBits].sort(() => Math.random() - 0.5).slice(0, 9);
+          board.innerHTML = shuffled.join("");
+          board.style.opacity = "1";
+        }, 350);
+      }
+
+      renderScrapbookSample();
+      if (window.scrapTimer) clearInterval(window.scrapTimer);
+      window.scrapTimer = setInterval(renderScrapbookSample, 120000);
+
     }
 
                     function loadSheet() {
