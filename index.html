@@ -442,7 +442,7 @@
       return raw.split(",").map(s => s.trim()).filter(Boolean).map(u => {
         const m = u.match(/[-\w]{25,}/);
         const gHost = "lh3." + "googleusercontent.com";
-        return (u.includes("drive.") && m) ? `https://${gHost}/d/${m[0]}` : u;
+        return (u.includes("drive.") && m) ? `https://${gHost}/d/${m[0]}?v=2` : u;
       });
     }
 
