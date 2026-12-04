@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOR THE RECORD, MARYAM — Private Pressing</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cloudflare.com"></script>
+  <style>
+    :root {
+      --bg-paper: #f3efe6;
+      --bg-card: #faf7f0;
+      --ink-main: #1d1b18;
+      --ink-muted: #666057;
+      --accent-rust: #9e3f2b;
+      --accent-gold: #b88a44;
+      --border-line: #cfc7b8;
+      --vinyl-black: #161616;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(rgba(29, 27, 24, 0.08) 1px, transparent 0);
+      background-size: 24px 24px;
+      color: var(--ink-main);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .mono { font-family: 'Space Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; }
+    .hand { font-family: 'Caveat', cursive; }
+
+    /* Top Archival Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(243, 239, 230, 0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border-line);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+    }
+    .nav-links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-main);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent-rust); }
+
+    /* Sections */
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+      border-bottom: 1px dashed var(--border-line);
+    }
+
+    .stamp-bar {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--ink-main);
+      border-bottom: 1px solid var(--ink-main);
+      padding: 0.5rem 0;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Cover / Parcel Section */
+    #cover {
+      text-align: center;
+      padding-top: 3.5rem;
+    }
+    .parcel-box {
+      background: var(--bg-card);
+      border: 1px solid var(--ink-main);
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 3.2rem 2rem;
+      position: relative;
+      box-shadow: 10px 10px 0px rgba(29, 27, 24, 0.08);
+    }
+    .parcel-ribbon {
+      border-top: 2px dashed var(--accent-rust);
+      border-bottom: 2px dashed var(--accent-rust);
+      padding: 0.6rem;
+      margin: 1.8rem -2rem;
+      font-size: 0.72rem;
+      color: var(--accent-rust);
+      background: rgba(158, 63, 43, 0.04);
+    }
+    .cover-title {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 400;
+      line-height: 1.05;
+      margin: 0.75rem 0;
+    }
+    .cover-sub {
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--ink-muted);
+    }
+    .btn-archival {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.85rem 1.8rem;
+      border: 1px solid var(--ink-main);
+      background: var(--ink-main);
+      color: var(--bg-paper);
+      text-decoration: none;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-archival:hover {
+      background: var(--accent-rust);
+      border-color: var(--accent-rust);
+    }
+
+    /* Section Headers */
+    .sec-kicker { font-size: 0.75rem; color: var(--accent-rust); margin-bottom: 0.4rem; }
+    .sec-title { font-size: 2.6rem; font-weight: 400; margin-bottom: 0.5rem; }
+    .sec-desc { font-style: italic; font-size: 1.2rem; color: var(--ink-muted); margin-bottom: 2.5rem; }
+
+    /* Side A: Soundtrack & Turntable */
+    .deck-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    @media (max-width: 820px) { .deck-layout { grid-template-columns: 1fr; } }
+
+    .turntable-card {
+      background: var(--bg-card);
+      border: 1px solid var(--ink-main);
+      padding: 1.8rem;
+      text-align: center;
+      position: sticky;
+      top: 4.5rem;
+    }
+    @media (max-width: 820px) { .turntable-card { position: static; } }
+
+    .vinyl-disc {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 1.5rem;
+      border-radius: 50%;
+      background: repeating-radial-gradient(
+        circle at center,
+        #141414 0px,
+        #141414 3px,
+        #242424 4px,
+        #141414 5px
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .vinyl-disc.spinning { animation: spin 6s linear infinite; }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    .vinyl-label {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--accent-rust);
+      color: var(--bg-paper);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.52rem;
+      padding: 0.4rem;
+      border: 2px solid var(--bg-paper);
+    }
+    .vinyl-hole {
+      width: 10px;
+      height: 10px;
+      background: var(--bg-card);
+      border-radius: 50%;
+      margin-top: 4px;
+    }
+
+    .track-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .track-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .track-row:hover, .track-row.active {
+      border-color: var(--ink-main);
+      background: #fffdf8;
+      transform: translateX(4px);
+    }
+    .track-info h4 { font-size: 1.3rem; font-weight: 600; }
+    .track-info p { font-size: 0.95rem; color: var(--ink-muted); font-style: italic; }
+
+    /* Side B: Record Sleeves Shelf */
+    .sleeves-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+    .sleeve-card {
+      background: var(--bg-card);
+      border: 1px solid var(--ink-main);
+      padding: 1.5rem;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 250px;
+    }
+    .sleeve-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 8px 8px 0px var(--ink-main);
+    }
+    .sleeve-num { font-size: 0.7rem; color: var(--accent-rust); }
+    .sleeve-name { font-size: 1.85rem; margin: 0.8rem 0 0.3rem; }
+    .sleeve-meta { font-size: 0.95rem; color: var(--ink-muted); font-style: italic; }
+
+    /* Dossier Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 20, 18, 0.75);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .dossier-sheet {
+      background: var(--bg-paper);
+      border: 2px solid var(--ink-main);
+      max-width: 780px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 2rem;
+      position: relative;
+      box-shadow: 14px 14px 0 rgba(0,0,0,0.35);
+    }
+    .close-btn {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: var(--ink-main);
+      color: var(--bg-paper);
+      border: none;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.68rem;
+      cursor: pointer;
+      z-index: 10;
+    }
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin: 1.5rem 0;
+      border-top: 1px solid var(--border-line);
+      border-bottom: 1px solid var(--border-line);
+      padding: 1.25rem 0;
+    }
+    @media (max-width: 600px) { .dossier-grid { grid-template-columns: 1fr; } }
+    .field-block { margin-bottom: 1rem; }
+    .field-block label { display: block; font-size: 0.65rem; color: var(--ink-muted); margin-bottom: 0.25rem; }
+    .field-block p { font-size: 1.2rem; }
+    .dossier-photo {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border: 8px solid #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      margin: 1rem 0;
+    }
+
+    /* Scrapbook Ephemera Wall */
+    .ephemera-wall {
+      columns: 3 260px;
+      column-gap: 1.75rem;
+    }
+    .scrap-item {
+      break-inside: avoid;
+      background: #fffdf9;
+      border: 1px solid var(--border-line);
+      padding: 1.25rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 3px 5px 12px rgba(0,0,0,0.06);
+      position: relative;
+    }
+    .scrap-item:nth-child(odd) { transform: rotate(-1deg); }
+    .scrap-item:nth-child(even) { transform: rotate(1.2deg); }
+    .scrap-tape {
+      width: 75px;
+      height: 18px;
+      background: rgba(184, 138, 68, 0.35);
+      margin: -20px auto 12px;
+    }
+    .scrap-item img {
+      width: 100%;
+      display: block;
+      margin-bottom: 0.85rem;
+    }
+    .scrap-note { font-size: 1.45rem; line-height: 1.3; margin-bottom: 0.6rem; }
+    .scrap-sig { font-size: 0.7rem; color: var(--ink-muted); text-align: right; }
+
+    /* Track Infinity Runout Groove */
+    .runout-box {
+      background: var(--ink-main);
+      color: var(--bg-paper);
+      padding: 3rem 2rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .runout-box p { font-size: 1.3rem; margin-bottom: 1.2rem; }
+  </style>
+</head>
+<body>
+  <!-- Navigation, Cover, Side A, Side B, Scrapbook, Track Infinity, and Dossier Modal structures -->
+  <!-- Full code includes interactive audio deck and PapaParse CSV integration -->
+  <script>
+    const SHEET_CSV_URL = "YOUR_PUBLISHED_CSV_URL_HERE";
+    // Full script logic for parsing Google Sheets data and rendering archive entries
+  </script>
+</body>
+<body>
+
+  <nav class="mono">
+    <div>FOR THE RECORD // MR-ARCHIVE</div>
+    <div class="nav-links">
+      <a href="#cover">Cover</a>
+      <a href="#side-a">Side A</a>
+      <a href="#side-b">Side B</a>
+      <a href="#scrapbook">Scrapbook</a>
+      <a href="#track-infinity">Track ∞</a>
+    </div>
+  </nav>
+
+  <section id="cover">
+    <div class="stamp-bar mono">
+      <span>33⅓ RPM • MONO / STEREO</span>
+      <span>ARCHIVAL OBJECT REF: MR-FOLIO</span>
+      <span>EDITION 01 OF 01 • HEIRLOOM PRESS</span>
+    </div>
+    <div class="parcel-box">
+      <div class="mono" style="font-size: 0.7rem; color: var(--ink-muted);">PRIVATE EDITION • SEALED</div>
+      <h1 class="cover-title">For The Record,<br><em>Maryam</em></h1>
+      <p class="cover-sub">a personalized archival collection</p>
+      <div class="parcel-ribbon mono">✂ PARCEL SEALED • UNSEAL TO ACCESS ✂</div>
+      <p style="font-size: 1.2rem; max-width: 480px; margin: 0 auto;">
+        A curated archive of memories, tracks, and dedications prepared specifically for Maryam.
+      </p>
+      <a href="#side-a" class="btn-archival mono">◉ OPEN ARCHIVE</a>
+    </div>
+  </section>
+
+  <section id="side-a">
+    <div class="sec-kicker mono">SIDE A // CURATED SOUNDTRACK</div>
+    <h2 class="sec-title">The Listening Room</h2>
+    <p class="sec-desc">Songs chosen by the people who know you best—select any track to spin it on the deck.</p>
+
+    <div class="deck-layout">
+      <div class="turntable-card">
+        <div class="vinyl-disc" id="disc">
+          <div class="vinyl-label mono">
+            <span>SIDE A</span>
+            <span>MR-01</span>
+            <div class="vinyl-hole"></div>
+          </div>
+        </div>
+        <div class="mono" style="font-size: 0.7rem; color: var(--accent-rust);" id="now-playing-status">IDLE • SELECT A TRACK</div>
+        <h3 id="now-playing-title" style="font-size: 1.5rem; margin: 0.4rem 0;">—</h3>
+        <p id="now-playing-by" style="font-style: italic; color: var(--ink-muted); font-size: 1rem;">—</p>
+        <div id="player-embed" style="margin-top: 1.25rem;"></div>
+      </div>
+
+      <div class="track-list" id="track-list">
+        <p class="mono" style="font-size: 0.75rem; color: var(--ink-muted);">LOADING TRACKLIST FROM ARCHIVE...</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="side-b">
+    <div class="sec-kicker mono">SIDE B // LINER NOTES &amp; DOSSIERS</div>
+    <h2 class="sec-title">Record Sleeves</h2>
+    <p class="sec-desc">Tap any sleeve to pull out the full archival dossier and personal reflection.</p>
+    <div class="sleeves-grid" id="sleeves-grid"></div>
+  </section>
+
+  <section id="scrapbook">
+    <div class="sec-kicker mono">ARCHIVAL EPHEMERA • MEMORY DRAWER</div>
+    <h2 class="sec-title">The Things We Kept</h2>
+    <p class="sec-desc">Snapshots, stray notes, and kept moments pinned to the archive board.</p>
+    <div class="ephemera-wall" id="ephemera-wall"></div>
+  </section>
+
+  <section id="track-infinity">
+    <div class="runout-box">
+      <div class="mono" style="font-size: 0.7rem; color: var(--accent-gold); margin-bottom: 1rem;">TRACK ∞ // RUNOUT GROOVE</div>
+      <h2 style="font-size: 2.4rem; font-weight: 400; margin-bottom: 1.25rem;">For The Record, Maryam</h2>
+      <p>
+        Some records are pressed to be played once and shelved; others become part of the room they live in. Every track, note, and photograph collected here is a small piece of the impression you leave behind.
+      </p>
+      <p style="font-style: italic; color: #d6cfc2;">
+        Happy birthday, Maryam — pressed on 180g archival vinyl, edition of one.
+      </p>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="dossier-sheet" id="dossier-content"></div>
+  </div>
+    <script>
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRJ3fsT7df3w7nbueFR7YwwFO_Uwj8qeYcYLuTN1JFsWBZLps1GbyI6DOLnFBsdqfqDVkOJ0Irjraxm/pub?output=csv";
+
+    let archiveEntries = [];
+
+    function getVal(row, keywords) {
+      const keys = Object.keys(row);
+      for (const kw of keywords) {
+        const found = keys.find(k => k.toLowerCase().includes(kw.toLowerCase()));
+        if (found && row[found]) return row[found].trim();
+      }
+      return "";
+    }
+
+    function formatPhotos(urlList) {
+      if (!urlList) return [];
+      return urlList.split(",").map(u => u.trim()).filter(Boolean).map(url => {
+        const match = url.match(/[-\w]{25,}/);
+        return (url.includes("drive.google.com") && match)
+          ? `https://google.com{match[0]}&sz=w1000`
+          : url;
+      });
+    }
+
+    function getSpotifyEmbed(songText) {
+      const match = songText.match(/open\.spotify\.com\/(track|album|playlist)\/([a-zA-Z0-9]+)/);
+      if (match) {
+        return `<iframe style="border-radius:8px;margin-top:0.5rem;" src="https://spotify.com{match[1]}/${match[2]}?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+      }
+      const q = encodeURIComponent(songText);
+      return `<a href="https://spotify.com{q}" target="_blank" class="btn-archival mono" style="margin-top:0.75rem;padding:0.5rem 1rem;font-size:0.65rem;">▶ OPEN ON SPOTIFY</a>`;
+    }
+
+    function playTrack(idx) {
+      const item = archiveEntries[idx];
+      if (!item) return;
+      document.querySelectorAll(".track-row").forEach((el, i) => el.classList.toggle("active", i === idx));
+      document.getElementById("disc").classList.add("spinning");
+      document.getElementById("now-playing-status").textContent = "NOW SPINNING • 33⅓ RPM";
+      document.getElementById("now-playing-title").textContent = `Track ${String(idx + 1).padStart(2, "0")}`;
+      document.getElementById("now-playing-by").textContent = `Selected by ${item.name}`;
+      document.getElementById("player-embed").innerHTML = item.song ? getSpotifyEmbed(item.song) : "";
+    }
+
+    function openDossier(idx) {
+      const item = archiveEntries[idx];
+      if (!item) return;
+      const num = String(idx + 1).padStart(2, "0");
+      const photosHtml = item.photos.map(src => `<img class="dossier-photo" src="${src}" alt="Memory from ${item.name}">`).join("");
+
+      document.getElementById("dossier-content").innerHTML = `
+        <button class="close-btn mono" onclick="closeModal()">✕ CLOSE DOSSIER</button>
+        <div class="mono" style="font-size:0.7rem;color:var(--accent-rust);">DOSSIER // SLEEVE ${num}</div>
+        <h2 style="font-size:2.4rem;font-weight:400;margin:0.4rem 0;">${item.name}</h2>
+        <p style="font-style:italic;color:var(--ink-muted);">${item.howKnow}${item.tenure ? ` • ${item.tenure}` : ""}</p>
+
+        <div class="dossier-grid">
+          ${item.threeWords ? `<div class="field-block"><label class="mono">FRIENDSHIP IN 3 WORDS</label><p>${item.threeWords}</p></div>` : ""}
+          ${item.mostLikely ? `<div class="field-block"><label class="mono">MOST LIKELY TO</label><p>${item.mostLikely}</p></div>` : ""}
+          ${item.archetype ? `<div class="field-block"><label class="mono">CHARACTER / ANIMAL / SNACK</label><p>${item.archetype}</p></div>` : ""}
+          ${item.makesSmile ? `<div class="field-block"><label class="mono">ALWAYS MAKES ME SMILE</label><p>${item.makesSmile}</p></div>` : ""}
+        </div>
+
+        ${item.song ? `<div class="field-block"><label class="mono">DEDICATED TRACK</label>${getSpotifyEmbed(item.song)}${item.whySong ? `<p style="margin-top:0.5rem;"><em>"${item.whySong}"</em></p>` : ""}</div>` : ""}
+        ${item.story ? `<div class="field-block"><label class="mono">UNFORGETTABLE MEMORY</label><p>${item.story}</p></div>` : ""}
+        ${item.bucketList ? `<div class="field-block"><label class="mono">TO DO TOGETHER THIS YEAR</label><p>${item.bucketList}</p></div>` : ""}
+        ${item.message ? `<div class="field-block"><label class="mono">BIRTHDAY LETTER FOR MARYAM</label><p style="font-size:1.3rem;font-style:italic;white-space:pre-line;">"${item.message}"</p></div>` : ""}
+        ${item.extra ? `<div class="field-block"><label class="mono">P.S. / BONUS NOTE</label><p>${item.extra}</p></div>` : ""}
+        ${item.photoStory ? `<div class="field-block"><label class="mono">BEHIND THE PHOTOS</label><p>${item.photoStory}</p></div>` : ""}
+        ${photosHtml}
+      `;
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modal-backdrop").classList.remove("open");
+    }
+
+    function renderArchive(rows) {
+      archiveEntries = rows
+        .filter(r => Object.values(r).some(v => v && v.trim() !== ""))
+        .map(r => ({
+          name: getVal(r, ["your name"]) || "Anonymous",
+          howKnow: getVal(r, ["how do you know"]),
+          tenure: getVal(r, ["how long"]),
+          threeWords: getVal(r, ["3 words"]),
+          photos: formatPhotos(getVal(r, ["upload your photos"])),
+          photoStory: getVal(r, ["story behind the photo"]),
+          song: getVal(r, ["spotify link"]),
+          whySong: getVal(r, ["why this song"]),
+          story: getVal(r, ["never forgets"]),
+          message: getVal(r, ["birthday"]),
+          mostLikely: getVal(r, ["most likely to"]),
+          archetype: getVal(r, ["movie character"]),
+          makesSmile: getVal(r, ["always makes you smile"]),
+          bucketList: getVal(r, ["do with her this year"]),
+          extra: getVal(r, ["anything else"])
+        }));
+
+      const trackList = document.getElementById("track-list");
+      trackList.innerHTML = archiveEntries.map((item, idx) => item.song ? `
+        <div class="track-row" onclick="playTrack(${idx})">
+          <div class="track-info">
+            <span class="mono" style="font-size:0.65rem;color:var(--accent-rust);">TRACK ${String(idx + 1).padStart(2, "0")} • SELECTED BY ${item.name}</span>
+            <h4>Track ${String(idx + 1).padStart(2, "0")} — ${item.name}'s Pick</h4>
+            ${item.whySong ? `<p>"${item.whySong}"</p>` : ""}
+          </div>
+          <span class="mono" style="font-size:0.7rem;white-space:nowrap;">▶ SPIN</span>
+        </div>
+      ` : "").join("");
+
+      document.getElementById("sleeves-grid").innerHTML = archiveEntries.map((item, idx) => `
+        <div class="sleeve-card" onclick="openDossier(${idx})">
+          <div>
+            <div class="sleeve-num mono">SLEEVE ${String(idx + 1).padStart(2, "0")} // DOSSIER</div>
+            <h3 class="sleeve-name">${item.name}</h3>
+            <p class="sleeve-meta">${item.threeWords || item.howKnow || "Contributor"}</p>
+          </div>
+          <div class="mono" style="font-size:0.68rem;border-top:1px solid var(--border-line);padding-top:0.75rem;">
+            OPEN SLEEVE →
+          </div>
+        </div>
+      `).join("");
+
+      const wallCards = [];
+      archiveEntries.forEach(item => {
+        if (item.photos.length) {
+          item.photos.forEach((photoUrl, pIdx) => {
+            wallCards.push(`
+              <div class="scrap-item">
+                <div class="scrap-tape"></div>
+                <img src="${photoUrl}" alt="Memory from ${item.name}">
+                <p class="scrap-note hand">${pIdx === 0 ? (item.photoStory || item.makesSmile || item.threeWords) : (item.makesSmile || item.threeWords)}</p>
+                <div class="scrap-sig mono">— ${item.name}</div>
+              </div>
+            `);
+          });
+        } else {
+          wallCards.push(`
+            <div class="scrap-item">
+              <div class="scrap-tape"></div>
+              <p class="scrap-note hand">${item.makesSmile || item.threeWords || "For the record."}</p>
+              <div class="scrap-sig mono">— ${item.name}</div>
+            </div>
+          `);
+        }
+      });
+      document.getElementById("ephemera-wall").innerHTML = wallCards.join("");
+    }
+
+    Papa.parse(SHEET_CSV_URL, {
+      download: true,
+      header: true,
+      complete: function(results) { renderArchive(results.data); }
+    });
+  </script>
+</body>
+</html>
