@@ -248,23 +248,27 @@
   </header>
 
   <section id="cover">
-    <div class="sub-ledger mono">
+           <div class="sub-ledger mono">
       <span>ARCHIVAL OBJECT REF: MR-FOLIO</span>
       <span>PARCEL SEALED • PULL THREAD TO UNTIE • EDITION 01 OF 01 • HEIRLOOM PRESS</span>
     </div>
-
     <div class="cover-stage">
       <div class="vinyl-peek"><div class="vinyl-peek-label"></div></div>
 
       <div class="jacket">
+        <svg viewBox="0 0 120 70" style="width:105px;position:absolute;top:52%;left:50%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,0.35));">
+          <path d="M60 35 C35 10, 12 22, 22 40 C30 52, 50 42, 60 35 Z" fill="none" stroke="#e8dcc8" stroke-width="2" stroke-dasharray="3 2"/>
+          <path d="M60 35 C85 10, 108 22, 98 40 C90 52, 70 42, 60 35 Z" fill="none" stroke="#e8dcc8" stroke-width="2" stroke-dasharray="3 2"/>
+          <path d="M60 35 L42 62 M60 35 L78 62" stroke="#e8dcc8" stroke-width="2" stroke-dasharray="3 2"/>
+          <circle cx="60" cy="35" r="5" fill="#4a191e" stroke="#e8dcc8" stroke-width="2"/>
+        </svg>
         <div class="mono" style="font-size:0.58rem;opacity:0.75;z-index:3;">MR-000 • PRIVATE PRESSING<br>FOR THE RECORD,</div>
         <div class="jacket-center">
           <h1 class="jacket-name">Maryam</h1>
           <p class="jacket-sub">a little something for you</p>
         </div>
-        <div class="jacket-stamp mono">PRIVATE EDITION</div>
+        <div class="jacket-stamp mono" style="align-self:flex-end;">PRIVATE EDITION</div>
       </div>
-
       <div class="gift-tag">
         <div class="mono" style="font-size:0.5rem;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:0.35rem;">
           FOR MARYAM • WITH ALL OUR HEARTS • EDITION 01
@@ -363,7 +367,7 @@
   </div>
 
   <script>
-    const SHEET_CSV_URL = "https://google.com";
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRJ3fsT7df3w7nbueFR7YwwFO_Uwj8qeYcYLuTN1JFsWBZLps1GbyI6DOLnFBsdqfqDVkOJ0Irjraxm/pubhtml";
 
     let entries = [];
     let currentCut = 0;
@@ -535,19 +539,28 @@
       document.getElementById("mat-board").innerHTML = cards.join("");
     }
 
-    fetch(SHEET_CSV_URL)
-      .then(r => r.text())
-      .then(csv => {
-        const parsed = Papa.parse(csv, { header: true });
-        buildPage(parsed.data);
-      })
-      .catch(() => {
-        Papa.parse(SHEET_CSV_URL, {
-          download: true,
-          header: true,
-          complete: res => buildPage(res.data)
-        });
-      });
+        async function loadSheet() {
+      const urls = [
+        SHEET_CSV_URL,
+        "https://api.allorigins.win/raw?url=" + encodeURIComponent(SHEET_CSV_URL),
+        "https://corsproxy.io?" + encodeURIComponent(SHEET_CSV_URL)
+      ];
+      for (const u of urls) {
+        try {
+          const res = await fetch(u);
+          if (!res.ok) continue;
+          const text = await res.text();
+          if (text && text.includes("Timestamp")) {
+            const parsed = Papa.parse(text, { header: true });
+            buildPage(parsed.data);
+            return;
+          }
+        } catch (err) {}
+      }
+      document.getElementById("cuts-stack").innerHTML = `<div class="cut-card"><span class="mono" style="font-size:0.65rem;color:var(--burgundy);">COULD NOT REACH GOOGLE SHEET — CHECK PUBLISH TO WEB SETTINGS.</span></div>`;
+    }
+    loadSheet();
+
   </script>
 </body>
 </html>
