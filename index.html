@@ -59,11 +59,7 @@
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
       font-size: 0.62rem; color: var(--muted); padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); margin-bottom: 3rem;
     }
-
     /* COVER: Burgundy Vinyl Parcel */
-    .cover-stage { position: relative; max-width: 720px; margin: 1rem auto 2rem; display: flex; justify-content: center; align-items: center; }
-    .vinyl-peek {
-       /* COVER: Burgundy Vinyl Parcel */
  .cover-stage { position: relative; max-width: 760px; margin: 1.5rem auto 3rem; display: flex; justify-content: center; align-items: center; min-height: 410px; }
  .vinyl-peek {
    width: 350px; height: 350px; border-radius: 50%;
@@ -157,6 +153,12 @@
  }
  .cover-stage.unwrapped .rewrap-btn { display: inline-flex; }
 
+    @media (max-width: 760px) {
+      .vinyl-peek { display: none; }
+      .gift-tag-wrap, .edition-card, .cover-actions { position: static; transform: none; margin: 0.75rem auto; }
+      .cover-stage { flex-direction: column; }
+      .jacket { width: 100%; max-width: 360px; height: 350px; transform: none !important; }
+    }
 
     /* SIDE A: Audiophile Deck + Cut Cards */
     .side-a-grid { display: grid; grid-template-columns: 340px 1fr; gap: 2.5rem; align-items: start; }
